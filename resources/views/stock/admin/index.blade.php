@@ -4,32 +4,57 @@
 
 @section('content_header')
 <div class="row mb-2">
-    <h1 class="col-12">Cargas</h1>
+    <h1 class="col-12">Cargas{{ ($filtroEstado ?? null) === 'RECHAZADO' ? ' rechazadas' : '' }}</h1>
 </div>
 
 <div class="row mb-3">
     <div class="col-12 d-flex flex-wrap" style="gap: .5rem;">
-        <button class="btn btn-sm btn-primary" data-toggle="modal" data-target="#storeModal">Agregar carga</button>
-        <button class="btn btn-sm btn-primary" data-toggle="modal" data-target="#storeClienteTercero">Agregar 3ro</button>
-        <button class="btn btn-sm btn-warning" data-toggle="modal" data-target="#pricemodal">Editar precios</button>
-        <button class="btn btn-sm btn-warning" data-toggle="modal" data-target="#editClienteTercero">Editar 3ro</button>
-        <button class="btn btn-sm btn-info" data-toggle="modal" data-target="#verClienteTercero">Ver 3ro</button>
-        <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#buscarcortedeoperaciones">Corte de operaciones</button>
-        <button class="btn btn-sm btn-danger"  data-toggle="modal" data-target="#deleteClienteTercero">Eliminar 3ro</button>
+        
+        <div class="dropdown">
+            <button class="btn btn-sm btn-primary dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false">
+                Cargas
+            </button>
+            <div class="dropdown-menu">
+                <button class="dropdown-item" type="button" data-toggle="modal" data-target="#storeModal">Agregar carga</button>
+                <button class="dropdown-item" type="button" data-toggle="modal" data-target="#pricemodal">Editar precios</button>
+                <button class="dropdown-item" type="button" data-toggle="modal" data-target="#buscarcortedeoperaciones">Corte de operaciones</button>
+            </div>
+        </div>
 
-        <form action="{{ route('stock') }}" method="GET" class="d-inline">
-            <input type="hidden" name="all_cargas" value="1">
-            <button type="submit" class="btn btn-sm btn-info">Ver todas las cargas</button>
-        </form>
-        <form action="{{ route('stock') }}" method="GET" class="d-inline">
-            <input type="hidden" name="all_cargas" value="0">
-            <button type="submit" class="btn btn-sm btn-info">Ver actuales cargas</button>
-        </form>
+        <div class="dropdown">
+            <button class="btn btn-sm btn-warning dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false">
+                Clientes 3ro
+            </button>
+            <div class="dropdown-menu">
+                <button class="dropdown-item" type="button" data-toggle="modal" data-target="#storeClienteTercero">Agregar 3ro</button>
+                <button class="dropdown-item" type="button" data-toggle="modal" data-target="#editClienteTercero">Editar 3ro</button>
+                <button class="dropdown-item" type="button" data-toggle="modal" data-target="#verClienteTercero">Ver 3ro</button>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item text-danger" type="button" data-toggle="modal" data-target="#deleteClienteTercero">Eliminar 3ro</button>
+            </div>
+        </div>
+
+        @php
+            $vistaActual = ($filtroEstado ?? null) === 'RECHAZADO'
+                ? 'rechazadas'
+                : (request()->boolean('all_cargas') ? 'todas' : 'actuales');
+        @endphp
+        <div class="dropdown">
+            <button class="btn btn-sm btn-info dropdown-toggle" type="button" data-toggle="dropdown" aria-expanded="false">
+                Filtros
+            </button>
+            <div class="dropdown-menu">
+                <a class="dropdown-item {{ $vistaActual === 'todas' ? 'active' : '' }}" href="{{ route('stock', ['all_cargas' => 1]) }}">Ver todas las cargas</a>
+                <a class="dropdown-item {{ $vistaActual === 'actuales' ? 'active' : '' }}" href="{{ route('stock', ['all_cargas' => 0]) }}">Ver actuales cargas</a>
+                <a class="dropdown-item {{ $vistaActual === 'rechazadas' ? 'active' : '' }}" href="{{ route('stockRechazadas') }}">Ver cargas rechazadas</a>
+            </div>
+        </div>
     </div>
 </div>
 
 <div class="row mb-3">
-    <form action="{{ route('stock') }}" method="GET" class="form-inline col-12">
+    {{-- Si se esta viendo rechazadas, el filtro por cliente se mantiene dentro de rechazadas --}}
+    <form action="{{ route(($filtroEstado ?? null) === 'RECHAZADO' ? 'stockRechazadas' : 'stock') }}" method="GET" class="form-inline col-12">
         <div class="form-group mr-3 mb-2">
             <label for="client_id" class="mr-2">Clientes:</label>
             <select name="client_id" id="client_id" class="form-control" style="width: 250px;">

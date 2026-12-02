@@ -186,6 +186,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::post('/stock/edittype', [StockController::class, 'edittypeofcarga'])->name('edittypeofcarga');//
         
         Route::get('/stock', [StockController::class, 'index'])->name('stock');
+        Route::get('/stock/rechazadas', [StockController::class, 'rechazadas'])->name('stockRechazadas');
         Route::get('/stock/show/{id}', [StockController::class, 'show'])->name('showcarga');
         Route::post('/stock/generate', [StockController::class, 'generate'])->name('generatestock');
         Route::post('/stock/edit', [StockController::class, 'edit'])->name('editstock');

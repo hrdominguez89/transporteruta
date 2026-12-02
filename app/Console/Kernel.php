@@ -18,8 +18,9 @@ class Kernel extends ConsoleKernel
         $config = \App\Models\Config::first();
 
         if ($config && $config->automatico) {
+            $hora = substr($config->hora, 0, 5);
             $schedule->command('command:notificarpagosatrasados')
-                ->weeklyOn($config->dia, $config->hora)
+                ->weeklyOn($config->dia, $hora)
                 ->timezone('America/Argentina/Buenos_Aires');
         }
     }
