@@ -24,8 +24,26 @@ class StockController extends Controller
     //tabla inicial
     public function index(Request $request)
     {
-       if (auth()->user()->isAdmin()) {
-             $flg = $request->boolean('all_cargas');
+        return $this->listarCargas($request);
+    }
+
+    // tabla filtrada: solo cargas cuyo estado actual es RECHAZADO
+    public function rechazadas(Request $request)
+    {
+        return $this->listarCargas($request, 'RECHAZADO');
+    }
+
+    // logica compartida por index y rechazadas (admin y cliente)
+    private function listarCargas(Request $request, ?string $estado = null)
+    {
+        $filtrarPorEstado = function ($query) use ($estado) {
+            $query->whereHas('estadoActual', function ($q) use ($estado) {
+                $q->where('estado', $estado);
+            });
+        };
+
+        if (auth()->user()->isAdmin()) {
+            $flg = $request->boolean('all_cargas');
 
             $cargas = Carga::when($request->client_id, function ($query, $clientId) {
                     $query->where('client_id', $clientId);
@@ -33,7 +51,8 @@ class StockController extends Controller
                 ->when($request->cliente_tercero_id, function ($query, $terceroId) {
                     $query->where('cliente_tercero_id', $terceroId);
                 })
-                ->when(!$flg, function ($query) {
+                ->when($estado, $filtrarPorEstado)
+                ->when(!$estado && !$flg, function ($query) {
                     $query->whereHas('estadoActual', function ($q) {
                         $q->whereNotIn('estado', ['ENTREGADO', 'RECHAZADO']);
                     });
@@ -47,15 +66,19 @@ class StockController extends Controller
                 'clientes_terceros' => ClienteTercero::orderBy('nombre', 'ASC')->get(),
                 'prices'            => Price::all(),
                 'drivers'           => Driver::all(),
-                'vehicles'          => Vehicle::all()
+                'vehicles'          => Vehicle::all(),
+                'filtroEstado'      => $estado,
             ]);
         }
 
-        $cargas = Carga::where('client_id', auth()->user()->client_id)->get();
+        $cargas = Carga::where('client_id', auth()->user()->client_id)
+            ->when($estado, $filtrarPorEstado)
+            ->get();
 
         return view('stock.client.index', [
-            'cargas' => $cargas,
-            'client' => auth()->user()->client
+            'cargas'       => $cargas,
+            'client'       => auth()->user()->client,
+            'filtroEstado' => $estado,
         ]);
     }
     //vista individual

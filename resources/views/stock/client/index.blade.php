@@ -5,7 +5,17 @@
 @section('content_header')
     @include('partials.alerts')
     <div class="row">
-        <h1 class="col-9">Cargas de {{ $client?->name }}</h1>
+        <h1 class="col-9">Cargas{{ ($filtroEstado ?? null) === 'RECHAZADO' ? ' rechazadas' : '' }} de {{ $client?->name }}</h1>
+    </div>
+    <div class="row mb-3">
+        <div class="col-12 d-flex flex-wrap" style="gap: .5rem;">
+            <form action="{{ route('stock') }}" method="GET" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-info">Ver todas las cargas</button>
+            </form>
+            <form action="{{ route('stockRechazadas') }}" method="GET" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-info">Ver cargas rechazadas</button>
+            </form>
+        </div>
     </div>
     @if($errors->any())
     <div id="errorAlert" class="alert alert-danger alert-dismissible fade show">
@@ -30,7 +40,8 @@
             $valor_declarado += $carga->remito?->valor_declarado;
             $valor_viajes += $carga->precio;
         }
-        $porcentaje = (100 * $valor_viajes) / $valor_declarado;
+        
+        $porcentaje = $valor_declarado > 0 ? (100 * $valor_viajes) / $valor_declarado : 0;
 
     @endphp
     <table class="table table-sm table-bordered text-center data-table" style="width: 20%">

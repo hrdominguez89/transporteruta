@@ -118,19 +118,19 @@
 
           <div style="display:none" id="guarda_div">
               <label>Dias:</label>
-              <input  class="form-control mb-2" name="dias">
+              <input type="number"  class="form-control mb-2" name="dias">
               <label>Ingrese el precio del bulto:</label>
-              <input  class="form-control mb-2" name="bul_uni_pre">
+              <input type="number"  class="form-control mb-2" name="bul_uni_pre">
               <label>Cantidad de bultos:</label>
-              <input  class="form-control mb-2" name="bul_uni">
+              <input type="number"  class="form-control mb-2" name="bul_uni">
               <label>Ingrese el precio del pallet:</label>
-              <input  class="form-control mb-2" name="pall_n_uni_pre">
+              <input type="number"  class="form-control mb-2" name="pall_n_uni_pre">
               <label>Cantidad de pallets:</label>
-              <input  class="form-control mb-2" name="pall_n_uni">
+              <input type="number"  class="form-control mb-2" name="pall_n_uni">
               <label>Ingrese el precio del pallet grande:</label>
-              <input  class="form-control mb-2" name="pall_g_uni_pre">
+              <input type="number"  class="form-control mb-2" name="pall_g_uni_pre">
               <label>Cantidad de pallets grandes:</label>
-              <input  class="form-control mb-2" name="pall_g_uni">
+              <input type="number"  class="form-control mb-2" name="pall_g_uni">
           </div>
 
       </div>

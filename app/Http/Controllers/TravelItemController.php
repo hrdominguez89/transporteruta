@@ -182,6 +182,12 @@ class TravelItemController extends Controller
                 break;
                 case 'PALLET':
                     $dist = (float) $request->input('unidad', 0);
+                    if ($dist <= 0) {
+                        return back()
+                            ->withErrors(['unidad' => 'Las cantidades no pueden ser 0.'])
+                            ->withInput();
+                    }
+
                     $unit = (float) $request->input('price', 0);
 
                     $item->distance = $dist;
@@ -193,6 +199,12 @@ class TravelItemController extends Controller
                 case 'BULTO':
                 case 'NOCHE':
                     $dist = (float) $request->input('unidad', 0);
+                    if ($dist <= 0) {
+                        return back()
+                            ->withErrors(['unidad' => 'Las cantidades no pueden ser 0.'])
+                            ->withInput();
+                    }
+
                     $unit = (float) $request->input('price', 0);
 
                     $item->distance = $dist;
