@@ -110,11 +110,17 @@ class TravelItemController extends Controller
 
         switch ($type) {
             case 'ADICIONAL':
+                
                $rawPercent = $request->input('percent', $request->input('porcentaje', 0));
                 if($rawPercent == null)
                 {
                     $item->percent = null;
                     $item->price = (float) str_replace(',', '.', $request->input('price', 0));
+                    if ($item->price <= 0) {
+                        return back()
+                            ->withErrors(['price' => 'El monto del adicional debe ser mayor a 0.'])
+                            ->withInput();
+                    }
                     if (empty($item->description)) {
                         $item->description = 'Adicional fijo $' . number_format($item->price, 2, ',', '.');
                     }
@@ -122,6 +128,11 @@ class TravelItemController extends Controller
                 else
                 {
                     $item->percent = (float) str_replace(',', '.', $rawPercent);
+                    if ($item->percent <= 0) {
+                        return back()
+                            ->withErrors(['percent' => 'El porcentaje del adicional debe ser mayor a 0.'])
+                            ->withInput();
+                    }
                     $item->price = 0.0;
                     if (empty($item->description)) {
                         $item->description = 'Adicional ' . rtrim(rtrim(number_format($item->percent, 2, ',', '.'), '0'), ',') . '%';
@@ -135,7 +146,11 @@ class TravelItemController extends Controller
                 $mins    = (int) $request->input('totalMinutes', 0);
                 $totalHs = round($hours + ($mins / 60), 2);
                 $unit    = (float) $request->input('price', 0);
-
+                if ($unit <= 0) {
+                    return back()
+                        ->withErrors(['price' => 'El precio por hora debe ser mayor a 0.'])
+                        ->withInput();
+                }
                 $item->totalTime = $totalHs;
                 $item->price     = $unit * $totalHs;
 
@@ -147,6 +162,16 @@ class TravelItemController extends Controller
             case 'KILOMETRO':
                 $dist = (float) $request->input('distance', 0);
                 $unit = (float) $request->input('price', 0);
+                if ($dist <= 0) {
+                    return back()
+                        ->withErrors(['distance' => 'Los kilómetros deben ser mayores a 0.'])
+                        ->withInput();
+                }
+                if ($unit <= 0) {
+                    return back()
+                        ->withErrors(['price' => 'El precio por kilómetro debe ser mayor a 0.'])
+                        ->withInput();
+                }
 
                 $item->distance = $dist;
                 $item->price    = $dist * $unit;
@@ -156,15 +181,15 @@ class TravelItemController extends Controller
                 break;
 
             case 'DESCUENTO':
-                // ─────────────────────────────────────────────────────────────
-                // Modo 1: MONTO FIJO → guardamos price (positivo) y percent = 0
-                // Modo 2: PORCENTAJE → guardamos percent y price = 0
-                // Nota: la resta (y su IVA) se hace en recalcTotals() sobre base gravada
-                // ─────────────────────────────────────────────────────────────
                 $mode = $request->input('discount_mode', 'amount');
 
                 if ($mode === 'percent') {
                     $raw = (float) str_replace(',', '.', $request->input('discount_percent', 0));
+                    if ($raw <= 0) {
+                        return back()
+                            ->withErrors(['discount_percent' => 'El porcentaje de descuento debe ser mayor a 0.'])
+                            ->withInput();
+                    }
                     $item->percent = max(0, $raw);
                     $item->price   = 0.0;
 
@@ -173,6 +198,11 @@ class TravelItemController extends Controller
                     }
                 } else {
                     $item->price = (float) $request->input('price', 0); // guardar positivo; se descontará
+                    if ($item->price <= 0) {
+                        return back()
+                            ->withErrors(['price' => 'El monto del descuento debe ser mayor a 0.'])
+                            ->withInput();
+                    }
                     $item->percent = 0.0;
 
                     if (empty($item->description)) {
@@ -216,6 +246,16 @@ class TravelItemController extends Controller
                 case 'ESTADIA':
                     $dist = (float) $request->input('unidad', 0);
                     $unit = (float) $request->input('price', 0);
+                    if ($dist <= 0) {
+                        return back()
+                            ->withErrors(['unidad' => 'Los días deben ser mayores a 0.'])
+                            ->withInput();
+                    }
+                    if ($unit <= 0) {
+                        return back()
+                            ->withErrors(['price' => 'El precio por día debe ser mayor a 0.'])
+                            ->withInput();
+                    }
 
                     $item->distance = $dist;
                     $item->price    = $dist * $unit;
@@ -231,7 +271,17 @@ class TravelItemController extends Controller
                     $pall_g_uni = (int) $request->input('pall_g_uni',0);
                     $pall_g_uni_pre = (float) $request->input('pall_g_uni_pre',0);
                     $dias =(int) $request->input('dias',0);
+                    if (min($bul_uni, $bul_uni_pre, $pall_n_uni, $pall_n_uni_pre, $pall_g_uni, $pall_g_uni_pre) < 0) {
+                        return back()
+                            ->withErrors(['bul_uni' => 'Las unidades y precios de la guarda no pueden ser negativos.'])
+                            ->withInput();
+                    }
                     $item->price = $dias * (($bul_uni * $bul_uni_pre) + ($pall_n_uni * $pall_n_uni_pre) + ($pall_g_uni * $pall_g_uni_pre));
+                    if ($item->price == 0) {
+                        return back()
+                            ->withErrors(['price' => 'El total de la guarda no puede ser 0.'])
+                            ->withInput();
+                    }
                     $item->description = 
                     'Bultos :' . $bul_uni . 'X' . $bul_uni_pre .
                     ' | Pallets :'. $pall_n_uni . 'X' . $pall_n_uni_pre .

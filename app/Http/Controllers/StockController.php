@@ -136,16 +136,16 @@ class StockController extends Controller
         $data = $request->validate([
             'nombre'             => 'required|string|max:255',
             'fecha_de_recepcion' => 'required|date',
-            'cantidad_bulto'     => 'nullable|integer',
-            'cantidad_pallet_normal'   => 'nullable|integer',
-            'cantidad_pallet_grande'   => 'nullable|integer',
+            'cantidad_bulto'     => 'nullable|integer|min:1|required_without_all:cantidad_pallet_normal,cantidad_pallet_grande',
+            'cantidad_pallet_normal'   => 'nullable|integer|min:1',
+            'cantidad_pallet_grande'   => 'nullable|integer|min:1',
             'destino'            => 'nullable|string|max:255',
             'client_id'          => auth()->user()->isAdmin() ? 'required|exists:clients,id' : 'nullable',
             'cliente_tercero_id' => ['nullable'],
             'driver_id' =>'nullable',
             'vehicle_id'     => 'nullable',
             'comentarios' =>'nullable|string'
-        ]);
+        ], $this->mensajesCantidades());
 
         $data['client_id'] = auth()->user()->isAdmin()
             ? $data['client_id']
@@ -210,10 +210,10 @@ class StockController extends Controller
         $carga = Carga::findOrFail($request->id);
 
         $data = $request->validate([
-            'cantidad_bulto'         => 'sometimes|integer',
-            'cantidad_pallet_normal' => 'sometimes|integer',
-            'cantidad_pallet_grande' => 'sometimes|integer',
-        ]);
+            'cantidad_bulto'         => 'nullable|integer|min:1|required_without_all:cantidad_pallet_normal,cantidad_pallet_grande',
+            'cantidad_pallet_normal' => 'nullable|integer|min:1',
+            'cantidad_pallet_grande' => 'nullable|integer|min:1',
+        ], $this->mensajesCantidades());
 
         $data['precio'] = 0;
         if ($data['cantidad_bulto']) {
@@ -232,6 +232,18 @@ class StockController extends Controller
         $carga->update($data);
         return redirect()->route('showcarga', $carga->id)
             ->with('success', 'Carga actualizada correctamente.');
+    }
+    private function mensajesCantidades(): array
+    {
+        return [
+            'cantidad_bulto.required_without_all' => 'Ingresá al menos una cantidad (bultos o pallets).',
+            'cantidad_bulto.integer'              => 'La cantidad de bultos debe ser un número entero.',
+            'cantidad_bulto.min'                  => 'La cantidad de bultos debe ser mayor a 0.',
+            'cantidad_pallet_normal.integer'      => 'La cantidad de pallets normales debe ser un número entero.',
+            'cantidad_pallet_normal.min'          => 'La cantidad de pallets normales debe ser mayor a 0.',
+            'cantidad_pallet_grande.integer'      => 'La cantidad de pallets grandes debe ser un número entero.',
+            'cantidad_pallet_grande.min'          => 'La cantidad de pallets grandes debe ser mayor a 0.',
+        ];
     }
     public function editpriceoncarga(Request $request)
     {

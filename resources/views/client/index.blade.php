@@ -12,10 +12,6 @@
             </button>
             <button type="button" class="btn btn-warning mr-2" id="btnNotificarAhora">Notificar ahora</button>
 
-            <form id="formNotificarAhora" action="{{ route('notificar.ahora') }}" method="POST">
-                @csrf
-            </form>
-
             <div class="modal fade" id="modalConfigNotif" tabindex="-1" aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
@@ -151,9 +147,55 @@
             cancelButtonText: 'Cancelar'
         }).then((result) => {
             if (result.isConfirmed) {
-                document.getElementById('formNotificarAhora').submit();
+                notificarClientes();
             }
         });
     });
+
+    function pedirJson(url, method) {
+        return fetch(url, {
+            method: method,
+            headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' }
+        }).then((response) => {
+            if (!response.ok) throw new Error(response.status);
+            return response.json();
+        });
+    }
+
+    async function notificarClientes() {
+        Swal.fire({
+            title: 'Enviando notificaciones...',
+            html: '<p id="progresoNotif"></p><b>No cierre la página hasta que termine el envío.</b>',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => Swal.showLoading()
+        });
+
+        let ids;
+        try {
+            ids = await pedirJson('{{ route('notificar.ids') }}', 'GET');
+        } catch (e) {
+            Swal.fire('Error', 'No se pudo iniciar el envío.', 'error');
+            return;
+        }
+
+        let fallidos = 0;
+        // De a uno: espera que termine cada cliente antes de enviar el siguiente
+        for (let i = 0; i < ids.length; i++) {
+            document.getElementById('progresoNotif').textContent = 'Enviando ' + (i + 1) + ' de ' + ids.length;
+            try {
+                await pedirJson('{{ route('notificar.cliente', ':id') }}'.replace(':id', ids[i]), 'POST');
+            } catch (e) {
+                fallidos++;
+            }
+        }
+
+        if (fallidos > 0) {
+            Swal.fire('Envío finalizado', 'Fallaron ' + fallidos + ' de ' + ids.length + ' clientes.', 'warning');
+        } else {
+            Swal.fire('Envío finalizado', 'Clientes procesados: ' + ids.length + '.', 'success');
+        }
+    }
 </script>
 @stop

@@ -12,15 +12,15 @@
                 </div>
                 <div class="modal-body">
                     <label for="bulto{{ $carga->id }}">Bultos:</label>
-                    <input id="bulto{{ $carga->id }}" type="number" name="cantidad_bulto" class="form-control mb-2"
+                    <input id="bulto{{ $carga->id }}" type="number" name="cantidad_bulto" class="form-control mb-2" min="1" step="1"
                         value="{{ old('cantidad_bulto', $carga->cantidad_bulto) }}">
                     
                     <label for="pallet_normal{{ $carga->id }}">Pallet normales:</label>
-                    <input id="pallet_normal{{ $carga->id }}" type="number" name="cantidad_pallet_normal" class="form-control mb-2"
+                    <input id="pallet_normal{{ $carga->id }}" type="number" name="cantidad_pallet_normal" class="form-control mb-2" min="1" step="1"
                         value="{{ old('cantidad_pallet_normal', $carga->cantidad_pallet_normal) }}">
                     
                     <label for="pallet_grande{{ $carga->id }}">Pallet grandes:</label>
-                    <input id="pallet_grande{{ $carga->id }}" type="number" name="cantidad_pallet_grande" class="form-control mb-2"
+                    <input id="pallet_grande{{ $carga->id }}" type="number" name="cantidad_pallet_grande" class="form-control mb-2" min="1" step="1"
                         value="{{ old('cantidad_pallet_grande', $carga->cantidad_pallet_grande) }}">
                 </div>
                 <div class="modal-footer">
