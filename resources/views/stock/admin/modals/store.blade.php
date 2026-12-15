@@ -40,15 +40,15 @@
                     placeholder="Ingrese el nombre..." required>
                     <label for="cantidad_bulto">Bultos cantidad:</label>
                     <input id="cantidad_bulto" type="number" name="cantidad_bulto" class="form-control mb-2"
-                    placeholder="Ingrese la cantidad de bultos..." >
+                    min="1" step="1" value="{{ old('cantidad_bulto') }}" placeholder="Ingrese la cantidad de bultos..." >
                     
                     <label for="cantidad_pallet_normal">Pallet normales:</label>
                     <input id="cantidad_pallet_normal" type="number" name="cantidad_pallet_normal" class="form-control mb-2"
-                    placeholder="Ingrese la cantidad de pallet..." >
+                    min="1" step="1" value="{{ old('cantidad_pallet_normal') }}" placeholder="Ingrese la cantidad de pallet..." >
                     
                     <label for="cantidad_pallet_grande">Pallet grandes:</label>
                     <input id="cantidad_pallet_grande" type="number" name="cantidad_pallet_grande" class="form-control mb-2"
-                    placeholder="Ingrese la cantidad de pallet..." >
+                    min="1" step="1" value="{{ old('cantidad_pallet_grande') }}" placeholder="Ingrese la cantidad de pallet..." >
                     
                     <label for="driver">Chofer:<span class="text-danger"> *</span></label>
                     <select id="driver" name="driver_id" class="form-control">

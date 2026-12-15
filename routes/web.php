@@ -36,7 +36,8 @@ Route::group(['middleware' => 'auth'], function () {
         Route::post('editar/cliente/contacto/{id_contacto}/{id_cliente}', [ClientController::class, 'editContact'])->name('editarContacto');//editarContacto
         Route::delete('eliminar/cliente/contacto/{id_contacto}/{id_cliente}', [ClientController::class, 'deleteContacto'])->name('deleteContacto');//editarContacto
         Route::post('/config/notificaciones', [ClientController::class, 'updateConfig'])->name('config.notificaciones.update');
-        Route::post('/notificar-ahora', [ClientController::class, 'notificarAhora'])->name('notificar.ahora');
+        Route::get('/notificar/ids', [ClientController::class, 'idsANotificar'])->name('notificar.ids');
+        Route::post('/notificar/cliente/{id}', [ClientController::class, 'notificarCliente'])->name('notificar.cliente');
     
         // Driver
         Route::get('choferes', [DriverController::class, 'drivers'])->name('drivers');

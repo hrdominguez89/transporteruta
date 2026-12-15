@@ -11,9 +11,9 @@ use App\Models\Debit;
 use App\Models\Payments;
 use App\Models\Receipt;
 use App\Models\Config;
+use App\Http\Services\PaymentNotificationsService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
 
 class ClientController extends Controller
 {
@@ -167,10 +167,14 @@ class ClientController extends Controller
         Config::updateOrCreate(['id' => 1], $data);
         return redirect(route('clients'));
     }
-    public function  notificarAhora(Request $request)
+    public function idsANotificar(PaymentNotificationsService $service)
     {
-        Artisan::call('command:notificarpagosatrasados');
+        return response()->json($service->idsANotificar());
+    }
+    public function notificarCliente($id, PaymentNotificationsService $service)
+    {
+        set_time_limit(0);
 
-        return redirect(route('clients'))->with('success', 'Notificaciones enviadas.');
+        return response()->json(['enviado' => $service->enviarPorCliente($id)]);
     }
 }

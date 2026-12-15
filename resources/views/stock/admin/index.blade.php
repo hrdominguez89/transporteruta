@@ -91,8 +91,22 @@
     @include('stock.admin.modals.clienteTercero.deleteClienteTercero')
     @include('stock.admin.modals.clienteTercero.verClienteTercero')
 
+    @if($errors->any())
+        <div id="errorAlert" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>Corregí los siguientes errores:</strong>
+            <ul class="mb-0 mt-1">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    @endif
+
     @if (session('success'))
-        <div id="successAlert" class="alert alert-success alert-dismissible fade show">
+        <div id="successAlert"class="alert alert-success alert-dismissible fade show">
             {{ session('success') }}
             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
