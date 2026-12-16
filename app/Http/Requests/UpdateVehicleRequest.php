@@ -24,7 +24,12 @@ class UpdateVehicleRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'combustible'      => ['nullable', 'string', 'max:255'],
+            'cantidadGomas'    => ['nullable', 'integer', 'min:0'],
+            'empresaSatelital' => ['nullable', 'string', 'max:255'],
+            'titular'          => ['nullable', 'string', 'max:255'],
+            'jurisdiccion'     => ['nullable', 'string', 'max:255'],
+            'patentesCuota'    => ['nullable', 'string', 'max:255'],
         ];
     }
 }

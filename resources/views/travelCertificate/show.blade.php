@@ -146,6 +146,8 @@
                 <th>Fecha</th>
                 <th>Horario de salida</th>
                 <th>Horario de llegada</th>
+                <th>Tipo de servicio</th>
+                <th>Comentarios y referencias</th>
             </tr>
         </thead>
         <tbody>
@@ -157,6 +159,8 @@
                 <td>{{ \Carbon\Carbon::parse($travelCertificate->date)->format('d/m/Y') }}</td>
                 <td>{{ $travelCertificate->horaSalida ? \Carbon\Carbon::parse($travelCertificate->horaSalida)->format('H:i') : '-' }}</td>
                 <td>{{ $travelCertificate->horaLLegada ? \Carbon\Carbon::parse($travelCertificate->horaLLegada)->format('H:i') : '-' }}</td>
+                <td>{{ $travelCertificate->tipoDeServicio ?: '-' }}</td>
+                <td>{{ $travelCertificate->comentReference ?: '-' }}</td>
             </tr>
         </tbody>
     </table>

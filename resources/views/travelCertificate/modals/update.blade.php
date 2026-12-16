@@ -81,6 +81,14 @@
                         </select>
                     </div>
 
+                    <label for="tipoDeServicio{{ $travelCertificate->id }}">Tipo de servicio:</label>
+                    <input id="tipoDeServicio{{ $travelCertificate->id }}" type="text" name="tipoDeServicio" maxlength="250" class="form-control mb-2"
+                        value="{{ $travelCertificate->tipoDeServicio }}" placeholder="Ingrese el tipo de servicio...">
+
+                    <label for="comentReference{{ $travelCertificate->id }}">Comentarios y referencias:</label>
+                    <input id="comentReference{{ $travelCertificate->id }}" type="text" name="comentReference" maxlength="250" class="form-control mb-2"
+                        value="{{ $travelCertificate->comentReference }}" placeholder="Ingrese comentarios o referencias...">
+
             </div>
             <div class="modal-footer">
                  <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cerrar</button>

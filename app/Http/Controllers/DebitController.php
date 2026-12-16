@@ -78,22 +78,22 @@ class DebitController extends Controller
         $invoiceId = $request->invoiceId;
         $debit->invoiceId = $invoiceId;
         $debit->save();
-        $debit->load('invoice');
-        $debit->invoice->balance += $debit->balance;
+        $debit->load('invoice'); //esto demas 
+        $debit->invoice->balance += $debit->balance; //esto se deberia ir
         $debit->client->balance += $debit->balance;
-        $debit->invoice->save();
+        $debit->invoice->save(); //esto tambien
         $debit->client->save();
         return view('debit.show',['debit'=>$debit]);        
     }
     public function remove(Request $request,$id)
     {
         $debit = Debit::find($id);
-        $debit->load('invoice');
-        $debit->invoice->balance -= $debit->balance;
+        $debit->load('invoice'); // se va
+        $debit->invoice->balance -= $debit->balance;  //esto tambien se iria
         $debit->client->balance -= $debit->balance;
-        $debit->invoice->save();
+        $debit->invoice->save(); // se va 
         $debit->client->save();
-        $debit->invoiceId = null;
+        $debit->invoiceId = null; 
         $debit->save();
         return view('debit.show',['debit'=>$debit]);        
           
