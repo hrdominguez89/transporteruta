@@ -36,6 +36,8 @@ class StoreTravelCertificateRequest extends FormRequest
             'clientId' => ['required','exists:clients,id'],
             'driverId' => ['required','exists:drivers,id'],
             'commission_type' => ['required','string'],
+            'tipoDeServicio' => ['nullable','string','max:250'],
+            'comentReference' => ['nullable','string','max:250'],
         ];
     }
 }

@@ -28,6 +28,14 @@ class VehicleController extends Controller
         $fecha = Carbon::createFromDate($request->anio);
         $newVehicle->anio = $fecha;
         $newVehicle->modelo = $request->modelo;
+        $newVehicle->combustible = $request->combustible;
+        $newVehicle->cantidadGomas = $request->cantidadGomas;
+        $newVehicle->empresaSatelital = $request->empresaSatelital;
+        if (auth()->user()->isSuperAdmin()) {
+            $newVehicle->titular = $request->titular;
+        }
+        $newVehicle->jurisdiccion = $request->jurisdiccion;
+        $newVehicle->patentesCuota = $request->patentesCuota;
         $newVehicle->save();
         return redirect(route('vehicles'));
     }
@@ -42,6 +50,14 @@ class VehicleController extends Controller
         $vehicle->anio = $fecha;
         $vehicle->modelo = $request->modelo;
         $vehicle->driverId = $request->driverId;
+        $vehicle->combustible = $request->combustible;
+        $vehicle->cantidadGomas = $request->cantidadGomas;
+        $vehicle->empresaSatelital = $request->empresaSatelital;
+        if (auth()->user()->isSuperAdmin()) {
+            $vehicle->titular = $request->titular;
+        }
+        $vehicle->jurisdiccion = $request->jurisdiccion;
+        $vehicle->patentesCuota = $request->patentesCuota;
         $vehicle->save();
          $recaudacion = 0;
         $peajes = 0;

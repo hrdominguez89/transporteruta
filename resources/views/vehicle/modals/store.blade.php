@@ -24,6 +24,26 @@
             <label for="anio">Año:</label>
             <input type="number" min="1900" max="2100" name="anio" class="form-control mb-2" placeholder="Ingrese el año..." >
 
+            <label for="combustible">Combustible:</label>
+            <input type="text" id="combustible" name="combustible" maxlength="255" class="form-control mb-2" placeholder="Ingrese el combustible..." >
+
+            <label for="cantidadGomas">Cantidad de gomas:</label>
+            <input type="number" id="cantidadGomas" name="cantidadGomas" min="0" step="1" class="form-control mb-2" placeholder="Ingrese la cantidad de gomas..." >
+
+            <label for="empresaSatelital">Empresa satelital:</label>
+            <input type="text" id="empresaSatelital" name="empresaSatelital" maxlength="255" class="form-control mb-2" placeholder="Ingrese la empresa satelital..." >
+
+            @if(auth()->user()->isSuperAdmin())
+            <label for="titular">Titular:</label>
+            <input type="text" id="titular" name="titular" maxlength="255" class="form-control mb-2" placeholder="Ingrese el titular..." >
+            @endif
+
+            <label for="jurisdiccion">Jurisdicción:</label>
+            <input type="text" id="jurisdiccion" name="jurisdiccion" maxlength="255" class="form-control mb-2" placeholder="Ingrese la jurisdicción..." >
+
+            <label for="patentesCuota">Patentes - cuota:</label>
+            <input type="text" id="patentesCuota" name="patentesCuota" maxlength="255" class="form-control mb-2" placeholder="Ingrese la cuota de patentes..." >
+
             <label for="driverId">Chofer:<span class="text-danger"> *</span></label>
                     <select name="driverId" class="form-control mb-2" required>
                         <option value="">Seleccione un chofer</option>

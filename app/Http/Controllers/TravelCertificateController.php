@@ -67,6 +67,8 @@ class TravelCertificateController extends Controller
         $newTravelCertificate->iva = 0.00;
         $newTravelCertificate->commission_type = $request->commission_type;
         $newTravelCertificate->vehicleId = $vehicleId;
+        $newTravelCertificate->tipoDeServicio = $request->tipoDeServicio;
+        $newTravelCertificate->comentReference = $request->comentReference;
         if($horaLlegada != null)
         {
         $newTravelCertificate->horaLLegada = $horaLlegada;
@@ -123,6 +125,8 @@ class TravelCertificateController extends Controller
             $travelCertificate->driverId = $request->driverId;
             $travelCertificate->commission_type = $request->commission_type;
             $travelCertificate->vehicleId =  $request->vehicleId;
+            $travelCertificate->tipoDeServicio = $request->tipoDeServicio;
+            $travelCertificate->comentReference = $request->comentReference;
             // $travelCertificate->horaLLegada = $request->horaLlegada;
             // $travelCertificate->horaSalida = $request->horaSalida;
 

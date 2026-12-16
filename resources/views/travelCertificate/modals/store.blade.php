@@ -70,6 +70,14 @@
                             @endforeach
                         </select>
                     </div>
+
+                    <label for="tipoDeServicio">Tipo de servicio:</label>
+                    <input id="tipoDeServicio" type="text" name="tipoDeServicio" maxlength="250" class="form-control mb-2"
+                    placeholder="Ingrese el tipo de servicio...">
+
+                    <label for="comentReference">Comentarios y referencias:</label>
+                    <input id="comentReference" type="text" name="comentReference" maxlength="250" class="form-control mb-2"
+                    placeholder="Ingrese comentarios o referencias...">
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-sm btn-secondary" data-dismiss="modal">Cerrar</button>

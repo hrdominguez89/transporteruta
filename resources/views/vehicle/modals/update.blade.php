@@ -26,6 +26,26 @@
             <label for="anio">Año:</label>
             <input type="number" min="1900" max="2100" name="anio" class="form-control mb-2" placeholder="Ingrese el año..." value="{{ (int)$vehicle->anio?->format('Y') }}">
 
+            <label for="combustible{{ $vehicle->id }}">Combustible:</label>
+            <input type="text" id="combustible{{ $vehicle->id }}" name="combustible" maxlength="255" class="form-control mb-2" placeholder="Ingrese el combustible..." value="{{ $vehicle->combustible }}">
+
+            <label for="cantidadGomas{{ $vehicle->id }}">Cantidad de gomas:</label>
+            <input type="number" id="cantidadGomas{{ $vehicle->id }}" name="cantidadGomas" min="0" step="1" class="form-control mb-2" placeholder="Ingrese la cantidad de gomas..." value="{{ $vehicle->cantidadGomas }}">
+
+            <label for="empresaSatelital{{ $vehicle->id }}">Empresa satelital:</label>
+            <input type="text" id="empresaSatelital{{ $vehicle->id }}" name="empresaSatelital" maxlength="255" class="form-control mb-2" placeholder="Ingrese la empresa satelital..." value="{{ $vehicle->empresaSatelital }}">
+
+            @if(auth()->user()->isSuperAdmin())
+            <label for="titular{{ $vehicle->id }}">Titular:</label>
+            <input type="text" id="titular{{ $vehicle->id }}" name="titular" maxlength="255" class="form-control mb-2" placeholder="Ingrese el titular..." value="{{ $vehicle->titular }}">
+            @endif
+
+            <label for="jurisdiccion{{ $vehicle->id }}">Jurisdicción:</label>
+            <input type="text" id="jurisdiccion{{ $vehicle->id }}" name="jurisdiccion" maxlength="255" class="form-control mb-2" placeholder="Ingrese la jurisdicción..." value="{{ $vehicle->jurisdiccion }}">
+
+            <label for="patentesCuota{{ $vehicle->id }}">Patentes - cuota:</label>
+            <input type="text" id="patentesCuota{{ $vehicle->id }}" name="patentesCuota" maxlength="255" class="form-control mb-2" placeholder="Ingrese la cuota de patentes..." value="{{ $vehicle->patentesCuota }}">
+
             <label for="driverId">Chofer:<span class="text-danger"> *</span></label>
             <select name="driverId" class="form-control mb-2" required>
                 <option value="{{ $vehicle->driver?->name }}">{{ $vehicle?->driver?->name ?? "Seleccione un cofer"}}</option>

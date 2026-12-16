@@ -62,6 +62,33 @@
 @stop
 
 @section('content')
+    <h4>Datos del vehículo</h4>
+    <table class="table table-sm table-bordered text-center">
+        <thead class="bg-danger">
+            <tr>
+                <th>Combustible</th>
+                <th>Cantidad de gomas</th>
+                <th>Empresa satelital</th>
+                @if(auth()->user()->isSuperAdmin())
+                <th>Titular</th>
+                @endif
+                <th>Jurisdicción</th>
+                <th>Patentes - cuota</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ $vehiculo->combustible ?: '-' }}</td>
+                <td>{{ $vehiculo->cantidadGomas ?? '-' }}</td>
+                <td>{{ $vehiculo->empresaSatelital ?: '-' }}</td>
+                @if(auth()->user()->isSuperAdmin())
+                <td>{{ $vehiculo->titular ?: '-' }}</td>
+                @endif
+                <td>{{ $vehiculo->jurisdiccion ?: '-' }}</td>
+                <td>{{ $vehiculo->patentesCuota ?: '-' }}</td>
+            </tr>
+        </tbody>
+    </table>
     <table class="table table-sm table-bordered text-center data-table">
         <thead class="bg-danger">
             <tr>

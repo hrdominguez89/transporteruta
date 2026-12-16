@@ -34,9 +34,7 @@ class TravelCertificate extends Model
     }
     public function getImporteNetoAttribute():float
     {
-        return (float) $this->travelItems()
-            ->whereNotIn('type', ['REMITO','PEAJE','ESTACIONAMIENTO'])
-            ->sum('price') + $this->monto_adicional - $this->descuento_aplicable;
+        return $this->subtotal_sin_peajes + $this->monto_adicional - $this->descuento_aplicable;
     }
     /* =========================
      *  Helpers de totales
